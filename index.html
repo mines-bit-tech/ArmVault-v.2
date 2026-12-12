@@ -114,7 +114,7 @@ function auto(){if(S.pz)return;if(!isPaid(S.day)&&saved()<S.goal)note('due'+S.a+
 function toast(t,e){const x=$('#toast');x.textContent=t;x.className=e?'e':'';x.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>x.hidden=true,2400)}
 function M(h){$('#md').innerHTML=h?`<div class="ov" onclick="if(event.target==this)M()"><div class="sheet">${th(h)}</div></div>`:''}
 function beep(){if(!S.st.sound)return;try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.15,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.3);o.start();o.stop(a.currentTime+.3)}catch(e){}}
-const go=r=>{route=r;render();scrollTo(0,0)};
+const go=r=>{route=r;const k=window.CF;render();if(!k)scrollTo(0,0)};
 
 const home=()=>{const s=saved(),g=S.goal,p=Math.min(100,s/g*100),pd=isPaid(S.day),ms=missed(),pl=plan(g),done=s>=g;
 return`<div class="hd"><div><div class="logo">ArmVault</div><p class="m">ออมวันนี้ เพื่อเป้าหมายที่ใหญ่กว่า</p></div><button class="ib" aria-label="การแจ้งเตือน" onclick="go('notif')">${ic('bell')}${unread()?`<i class="bd">${unread()}</i>`:''}</button></div>
@@ -394,7 +394,7 @@ if(!S.onboarded){a.innerHTML=onb();if(ob==2)A.obp();return}
 auto();const v0={home:home7,goal:goal3,cal:cal4,stats:stats4,set:set6,edit,notif,day:day2,wal,hist:histP}[route](),v=th(v0);
 if(route=='notif'){setTimeout(()=>{S.notifs.forEach(n=>n.r=1);save()},0)}
 a.innerHTML=`<main>${v}</main>`+(['home','goal','cal','stats','set'].includes(route)?nav():'');
-if(route=='cal'){const t=window.CF||S.day;window.CF=0;const e=$('#d'+t);if(e){e.scrollIntoView({block:'center'});if(t!=S.day){e.classList.add('hl');setTimeout(()=>e.classList.remove('hl'),1800)}}}}
+if(route=='cal'){const cf=window.CF,t=cf||S.day;window.CF=0;const go2=()=>{const e=$('#d'+t);if(!e)return;e.scrollIntoView({block:'center',behavior:'instant'});if(cf){e.classList.add('hl');setTimeout(()=>e.classList.remove('hl'),1800)}};go2();requestAnimationFrame(go2)}}
 render();setTimeout(()=>{loading=false;render();if(bad)toast('อ่านข้อมูลเดิมไม่ได้ เริ่มข้อมูลใหม่',1)},700);
 </script><script>
 (()=>{
